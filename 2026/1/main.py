@@ -9,13 +9,7 @@ from base import Solution
 
 class Puzzle1(Solution):
     def process_input(self, filename):
-        l = []
-
-        with open(filename, "r", encoding="utf-8") as f:
-            for line in f:
-                l.append(line.strip())
-
-        return l
+        return [line.strip() for line in open(filename) if line.strip()]
 
     def get_list(self, data: list[str]) -> list[str]:
         count = defaultdict(int)
@@ -26,7 +20,6 @@ class Puzzle1(Solution):
         sorted_nums = [(freq, num) for num, freq in count.items()]
         sorted_nums = sorted(sorted_nums, key=lambda x: x[0])
 
-        print(sorted_nums)
         return sorted_nums
 
     def part_1(self, data):

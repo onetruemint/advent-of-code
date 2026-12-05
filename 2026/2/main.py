@@ -11,11 +11,7 @@ PATTERN = "roygbv"
 
 class Puzzle2(Solution):
     def process_input(self, filename):
-        instructions = []
-        with open(filename, "r", encoding="utf-8") as f:
-            for line in f:
-                instructions.append(line.strip())
-        return instructions
+        return [line.strip() for line in open(filename) if line.strip()]
 
     def distance(self, start, end):
         dist = PATTERN.find(end) - PATTERN.find(start)
