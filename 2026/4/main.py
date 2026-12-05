@@ -14,17 +14,15 @@ class Boiler(Solution):
         return [line.strip() for line in open(filename) if line.strip()]
 
     def part_1(self, data):
-        for instruction_len in range(1, len(data) + 1):
+        for stamp in range(1, len(data) + 1):
             ok = True
-            for start in range(instruction_len):
-                colors = {
-                    color for color in data[start::instruction_len] if color != WILDCARD
-                }
+            for start in range(stamp):
+                colors = {color for color in data[start::stamp] if color != WILDCARD}
                 if len(colors) > 1:
                     ok = False
                     break
             if ok:
-                return instruction_len
+                return stamp
 
     def run(self, filename=None):
         data = self.process_input(filename or self.default_filename)
